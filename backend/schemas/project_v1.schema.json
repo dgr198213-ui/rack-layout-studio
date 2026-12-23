@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gsa.local/schemas/rack-layout-project-v1.json",
+  "title": "ConventionalRackingLayoutProjectV1",
+  "type": "object",
+  "required": ["project_id", "revision", "version", "scope", "normative_profile", "inputs", "catalog_items", "layout", "originals", "audit_log"],
+  "properties": {
+    "project_id": {"type":"string","minLength":1}, "revision":{"type":"string","minLength":1}, "version":{"type":"string","minLength":1},
+    "scope":{"const":"CONVENTIONAL_RACK_DESIGN_ONLY"},
+    "normative_profile":{"type":"object","required":["standards","site_flags"],"properties":{"standards":{"type":"array","items":{"type":"object","required":["code","edition_year","status"],"properties":{"code":{"type":"string"},"edition_year":{"type":"integer","minimum":1990},"status":{"enum":["VIGENTE","REVISION","CONDICIONAL"]}}}},"site_flags":{"type":"object","required":["seismic_16681","slab_fire_evac_cte_rd486","signage_rd485","atex"],"properties":{"seismic_16681":{"type":"boolean"},"slab_fire_evac_cte_rd486":{"type":"boolean"},"signage_rd485":{"type":"boolean"},"atex":{"type":"boolean"}}}}},
+    "inputs":{"type":"object","required":["building","load_unit","handling_equipment","floor_slab"]},
+    "catalog_items":{"type":"array","items":{"$ref":"#/$defs/CatalogItem"}}, "layout":{"type":"object"},
+    "originals":{"type":"array","items":{"type":"object","required":["file_id","filename","sha256","stored_path","uploaded_at"],"properties":{"file_id":{"type":"string"},"filename":{"type":"string"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"stored_path":{"type":"string"},"uploaded_at":{"type":"string"}}}},
+    "audit_log":{"type":"array","items":{"type":"object","required":["who","when","what","why"]}}
+  },
+  "$defs":{"CatalogItem":{"type":"object","required":["manufacturer_id","series_id","component_sku","catalog_version","source_ref","component_type","width_mm","depth_mm","height_mm","max_load_kg"],"properties":{"manufacturer_id":{"type":"string","minLength":1},"series_id":{"type":"string","minLength":1},"component_sku":{"type":"string","minLength":1},"catalog_version":{"type":"string","minLength":1},"source_ref":{"type":"string","minLength":1},"component_type":{"enum":["BASTIDOR","LARGUERO","CARTELA","ANCLAJE","PROTECCION"]},"width_mm":{"type":"number","exclusiveMinimum":0},"depth_mm":{"type":"number","exclusiveMinimum":0},"height_mm":{"type":"number","exclusiveMinimum":0},"max_load_kg":{"type":"number","minimum":0}}}}
+}
