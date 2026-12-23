@@ -1,0 +1,21 @@
+{
+  "project_scope": "CONVENTIONAL_RACK_DESIGN_ONLY",
+  "validation_status": "DOCUMENTADO_NO_VALIDADO",
+  "scope_exclusions": [
+    "CERTIFIED_STRUCTURAL_CALCULATION",
+    "ELECTRONIC_SIGNATURE",
+    "SQLITE_PERSISTENCE",
+    "AUTOMATIC_NORMATIVE_EDITION_VERIFICATION"
+  ],
+  "maintained_controls": [
+    "manufacturer_isolation",
+    "field_meta_traceability",
+    "policy_gate",
+    "sha256_original_hashes",
+    "dxf_bom_plaque_exporters"
+  ],
+  "final_release": {
+    "allowed": false,
+    "reason": "This iteration is a design and configuration tool only; definitive issue requires competent technical validation and capabilities outside the current scope."
+  }
+}
