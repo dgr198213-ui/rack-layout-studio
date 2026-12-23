@@ -23,3 +23,12 @@ Configura `APP_URL` como variable del entorno, por ejemplo `https://staging.exam
 6. El entorno `production` puede exigir aprobación manual antes del despliegue.
 
 No reutilices secretos, bases de datos ni carpetas de originales entre staging y producción.
+
+## Integraciones externas
+
+El backend admite proveedores HTTP configurables mediante:
+
+- `STRUCTURAL_PROVIDER_URL` y `STRUCTURAL_PROVIDER_TOKEN`.
+- `SIGNATURE_PROVIDER_URL` y `SIGNATURE_PROVIDER_TOKEN`.
+
+El proveedor estructural debe devolver `state=VERIFICADO`, `source_ref`, `verified_by` y `provider`. El proveedor de firma debe devolver `state=VERIFICADA`, `artifact_sha256` y `signer_id`. Una respuesta incompleta bloquea `FINAL_RELEASE`.

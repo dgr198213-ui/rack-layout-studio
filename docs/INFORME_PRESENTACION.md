@@ -183,6 +183,14 @@ La comprobación normativa requiere una fuente trazable y accesible. La aplicaci
 - Añadir pruebas de integración para almacenamiento, exportación y despliegue.
 - Configurar los entornos reales de staging y producción.
 
+## 10.1. Implementación de la siguiente fase
+
+La base de código incorpora adaptadores configurables para un proveedor HTTP de cálculo estructural y para un proveedor de firma. Los adaptadores exigen respuestas con evidencia verificable y rechazan estados incompletos. No generan certificaciones por sí mismos.
+
+También se ha añadido RBAC por proyecto con roles `VIEWER`, `DESIGNER`, `REVIEWER` y `ADMIN`; importación de catálogos CSV/JSON con hash y versión; tablas SQLite para usuarios, miembros y versiones de catálogo; y generación de un manifiesto de auditoría con hashes de archivos y revisión.
+
+Las pruebas de integración cubren SQLite, originales, auditoría, catálogo versionado, permisos y exportación BOM. Los entornos reales de staging y producción requieren aún los hosts, las claves SSH y las URLs del operador.
+
 ## 11. Mensaje de presentación
 
 Rack Layout Studio convierte un proceso disperso de diseño de layouts en un flujo trazable y verificable. La herramienta ayuda a la oficina técnica a detectar errores geométricos y de catálogo antes de exportar documentación. Mantiene separadas las salidas de borrador y las emisiones definitivas, y exige evidencia externa cuando el proyecto pretende avanzar a una emisión final.

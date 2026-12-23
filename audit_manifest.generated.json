@@ -1,0 +1,33 @@
+{
+  "project_id": "RLS-DEMO-001",
+  "revision": "A",
+  "manifest_version": "1",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "ab1947ae1dfb6fc3520e96ebd52aead6efa0ec65c894d3b81fbd3437ce6e701b",
+      "size_bytes": 3489
+    },
+    {
+      "path": "audit_manifest.json",
+      "sha256": "cb3c87e248a8a4e65d583ec5eb27c8066c3c01de9e9ab2335f315270ce10354e",
+      "size_bytes": 634
+    },
+    {
+      "path": "backend/app/main.py",
+      "sha256": "cbd89eeaf695e02465875cc05c2b2461f6dae2c6256ca81756e2b54664f61408",
+      "size_bytes": 3233
+    },
+    {
+      "path": "backend/app/storage.py",
+      "sha256": "bb2aaf31724939400a9c9059951f6fa351048d8253875755cdaa654ce24e7756",
+      "size_bytes": 4383
+    },
+    {
+      "path": "backend/schemas/project_v1.schema.json",
+      "sha256": "051f7d2fda96133ecc33d0f72d3bd502c8651a2f9ebeca8380f00cd3157497b7",
+      "size_bytes": 3354
+    }
+  ],
+  "validation_status": "DOCUMENTADO_NO_VALIDADO"
+}
