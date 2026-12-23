@@ -38,9 +38,18 @@ La UI usa el API en `http://localhost:8000`. La primera iteración está marcada
 
 ## CI/CD con GitHub Actions
 
-El workflow `.github/workflows/ci.yml` se ejecuta automáticamente en cada `pull_request` hacia `main` y en cada push a `main`. Ejecuta en paralelo los tests del backend (`pytest`), valida los JSON y compila el frontend (`npm run build`).
+El workflow `.github/workflows/ci.yml` se ejecuta automáticamente en cada `pull_request` hacia `staging` o `main`, y en cada push a ambas ramas. Ejecuta en paralelo los tests del backend (`pytest`), valida los JSON y compila el frontend (`npm run build`).
+
+También incluye dos despliegues:
+
+- Push a `staging`: despliegue automático al entorno `staging` y smoke test de `/api/health`.
+- Push a `main`: despliegue al entorno `production`, protegido por aprobaciones de GitHub si se configuran.
+
+Ambos despliegues usan `scripts/deploy-ssh.sh`, que espera un servidor con Docker Compose y el repositorio clonado. En cada entorno configura los secretos `DEPLOY_SSH_KEY`, `DEPLOY_HOST`, `DEPLOY_USER` y `DEPLOY_PATH`, además de la variable `APP_URL`. Consulta [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) para el procedimiento completo.
 
 Para exigir que todos los PR pasen estas comprobaciones, activa en GitHub: **Settings → Branches → Branch protection rules → main → Require status checks to pass before merging** y selecciona `Backend tests` y `Frontend build`.
+
+Protege también `staging` y `main` en **Settings → Environments**. Añade revisores requeridos al entorno `production`; así un merge a `main` ejecuta los tests, pausa el job de producción para aprobación y solo después actualiza el servidor.
 
 ## Limitaciones deliberadas
 
