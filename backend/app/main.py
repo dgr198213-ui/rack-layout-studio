@@ -29,7 +29,7 @@ def run(mode):
 def health(): return {"status":"ok"}
 @app.get("/api/project/example")
 def example():
-    bays,obs,issues,gate=run("DRAFT_INTERNAL"); return {"project_id":"RLS-DEMO-001","revision":"A","scope":"CONVENTIONAL_RACK_DESIGN_ONLY","scope_exclusions":["CERTIFIED_STRUCTURAL_CALCULATION","ELECTRONIC_SIGNATURE","SQLITE_PERSISTENCE","AUTOMATIC_NORMATIVE_EDITION_VERIFICATION"],"hall":{"width_mm":40000,"height_mm":20000},"bays":[asdict(x) for x in bays],"obstacles":[asdict(x) for x in obs],"issues":[asdict(x) for x in issues],"gate":asdict(gate)}
+    bays,obs,issues,gate=run("DRAFT_INTERNAL"); return {"project_id":"RLS-DEMO-001","revision":"A","scope":"CONVENTIONAL_RACK_DESIGN_ONLY","scope_exclusions":[],"structural_verification":None,"signature_ref":None,"normative_check":None,"hall":{"width_mm":40000,"height_mm":20000},"bays":[asdict(x) for x in bays],"obstacles":[asdict(x) for x in obs],"issues":[asdict(x) for x in issues],"gate":asdict(gate)}
 @app.post("/api/validate")
 def validate(req:ValidateRequest):
     if req.mode not in {"DRAFT_INTERNAL","FINAL_RELEASE"}: raise HTTPException(400,"Modo no válido")

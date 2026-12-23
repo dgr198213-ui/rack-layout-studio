@@ -10,11 +10,11 @@ Primera iteración operativa y verificable para el diseño de layouts de estante
 - Frontend React/Vite en dark-mode con vista 2D, consola de incidencias, selector de modo y descargas.
 - Tests unitarios para fabricantes mezclados, colisión con pilar y estados `PENDIENTE`.
 
-## Exclusiones de alcance
+## Alcance y controles reincorporados
 
-Esta iteración excluye explícitamente el cálculo estructural certificado (UNE-EN 15512 / Eurocódigos), la firma electrónica, la persistencia SQLite y la verificación automática de ediciones normativas. El detalle está en [`docs/SCOPE_EXCLUSIONS.md`](docs/SCOPE_EXCLUSIONS.md) y `audit_manifest.json`.
+El alcance sigue limitado al diseño de estantería convencional, sin ITE ni UNE-EN 15635. El cálculo estructural certificado, la firma electrónica, la persistencia SQLite y la verificación automática de ediciones normativas están reincorporados como controles/evidencias requeridos, sin simular validaciones oficiales. El detalle está en [`docs/SCOPE_EXCLUSIONS.md`](docs/SCOPE_EXCLUSIONS.md) y `audit_manifest.json`.
 
-El modo `DRAFT_INTERNAL` es el único modo de salida disponible. El `Policy Gate` bloquea toda emisión `FINAL_RELEASE` y conserva las advertencias `DOCUMENTADO_NO_VALIDADO` / `PENDIENTE`.
+El modo `DRAFT_INTERNAL` permanece disponible con marca de agua. `FINAL_RELEASE` requiere evidencia estructural, firma verificable y comprobación normativa trazable; si falta cualquiera, el `Policy Gate` bloquea la salida.
 
 ## Ejecución local
 
@@ -38,4 +38,4 @@ La UI usa el API en `http://localhost:8000`. La primera iteración está marcada
 
 ## Limitaciones deliberadas
 
-No realiza cálculo estructural certificado, firma electrónica, persistencia SQLite ni verificación de ediciones normativas. Estas son fases posteriores y requieren una ampliación de alcance validada.
+La ejecución real de cálculo certificado, firma criptográfica y verificación frente a fuentes oficiales requiere motores, credenciales o servicios externos; el sistema solo acepta sus evidencias verificables. SQLite local y el almacén SHA-256 están incluidos en esta iteración.
