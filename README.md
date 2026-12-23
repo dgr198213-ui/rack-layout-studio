@@ -36,6 +36,12 @@ npm run dev
 
 La UI usa el API en `http://localhost:8000`. La primera iteración está marcada como `DOCUMENTADO_NO_VALIDADO`; las dimensiones y cargas del ejemplo son ilustrativas y requieren validación de técnico competente.
 
+## CI/CD con GitHub Actions
+
+El workflow `.github/workflows/ci.yml` se ejecuta automáticamente en cada `pull_request` hacia `main` y en cada push a `main`. Ejecuta en paralelo los tests del backend (`pytest`), valida los JSON y compila el frontend (`npm run build`).
+
+Para exigir que todos los PR pasen estas comprobaciones, activa en GitHub: **Settings → Branches → Branch protection rules → main → Require status checks to pass before merging** y selecciona `Backend tests` y `Frontend build`.
+
 ## Limitaciones deliberadas
 
 La ejecución real de cálculo certificado, firma criptográfica y verificación frente a fuentes oficiales requiere motores, credenciales o servicios externos; el sistema solo acepta sus evidencias verificables. SQLite local y el almacén SHA-256 están incluidos en esta iteración.
